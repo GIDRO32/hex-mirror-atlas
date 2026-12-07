@@ -55,6 +55,8 @@ export function describeChange(change: MapChange, registry: Registry, statusLabe
       return `${name} is removed from the map`
     case 'move':
       return `${name} moves to a new position`
+    case 'resize':
+      return `${name} changes size`
     case 'status':
       return change.status
         ? `${name}: status becomes ${statusLabel(change.status)}`
@@ -68,7 +70,7 @@ export interface ValidationReport {
 }
 
 function placementRefs(p: Placement): string[] {
-  if ('around' in p) return [p.around]
+  if ('radius' in p) return p.around ? [p.around] : []
   if ('on' in p) return [p.on]
   return []
 }
@@ -113,7 +115,7 @@ export function validateAtlas(data: AtlasData): ValidationReport {
     for (const ref of placementRefs(p)) {
       if (!bodyIds.has(ref)) errors.push(`${where}: placement refers to unknown map object "${ref}"`)
     }
-    if ('around' in p && !(p.radius >= 0)) errors.push(`${where}: "radius" must be 0 or more`)
+    if ('radius' in p && !(p.radius >= 0)) errors.push(`${where}: "radius" must be 0 or more`)
   }
   const checkStatus = (status: string | null | undefined, where: string) => {
     if (status && !statuses.has(status)) {
@@ -128,7 +130,7 @@ export function validateAtlas(data: AtlasData): ValidationReport {
     checkStatus(item.status, where)
   })
 
-  const knownOps = new Set(['appear', 'disappear', 'move', 'status'])
+  const knownOps = new Set(['appear', 'disappear', 'move', 'resize', 'status'])
   for (const event of data.events) {
     const where = `event "${event.id}"`
     if (!event.title) errors.push(`${where}: missing "title"`)
@@ -147,6 +149,9 @@ export function validateAtlas(data: AtlasData): ValidationReport {
       }
       if (!mappable.has(change.target)) errors.push(`${cw}: unknown target "${change.target}"`)
       if (change.op === 'appear' || change.op === 'move') checkPlacement(change.at, cw)
+      if ((change.op === 'appear' || change.op === 'resize') && change.size !== undefined && !(change.size > 0)) {
+        errors.push(`${cw}: "size" must be greater than 0`)
+      }
       if (change.op === 'appear' || change.op === 'status') checkStatus(change.status, cw)
     })
   }

@@ -12,6 +12,8 @@ export interface ItemState {
   id: string
   at: Placement
   status?: string
+  /** Size override in map units (undefined = the object's default size). */
+  size?: number
   /** ID of the event that put the item on the map (undefined = initial state). */
   since?: string
 }
@@ -40,6 +42,7 @@ function applyChange(state: MapState, change: MapChange, eventId: string): void 
         id: change.target,
         at: change.at,
         status: change.status,
+        size: change.size,
         since: eventId,
       })
       break
@@ -57,6 +60,14 @@ function applyChange(state: MapState, change: MapChange, eventId: string): void 
         break
       }
       state.items.set(change.target, { ...existing, at: change.at })
+      break
+    }
+    case 'resize': {
+      if (!existing) {
+        state.warnings.push(`${where}: "${change.target}" changes size but is not on the map`)
+        break
+      }
+      state.items.set(change.target, { ...existing, size: change.size })
       break
     }
     case 'status': {
@@ -142,8 +153,8 @@ export interface ResolvedPosition {
   pinnedTo?: string
 }
 
-function isAround(p: Placement): p is Extract<Placement, { around: string }> {
-  return 'around' in p
+function isAround(p: Placement): p is Extract<Placement, { radius: number }> {
+  return 'radius' in p
 }
 function isOn(p: Placement): p is Extract<Placement, { on: string }> {
   return 'on' in p
@@ -176,10 +187,11 @@ export function resolvePositions(state: MapState): {
     const p = item.at
     if (isAround(p) || isOn(p)) {
       const anchorId = isAround(p) ? p.around : p.on
-      if (!state.items.has(anchorId)) {
+      if (anchorId !== undefined && !state.items.has(anchorId)) {
         warnings.push(`"${id}" is placed relative to "${anchorId}", which is not on the map`)
       }
-      const anchor = state.items.has(anchorId) ? resolve(anchorId) : { x: 0, y: 0 }
+      const anchor =
+        anchorId !== undefined && state.items.has(anchorId) ? resolve(anchorId) : { x: 0, y: 0 }
       if (isAround(p)) {
         const rad = (p.angle * Math.PI) / 180
         result = {
@@ -188,7 +200,7 @@ export function resolvePositions(state: MapState): {
           orbit: p.path ? { cx: anchor.x, cy: anchor.y, r: p.radius } : undefined,
         }
       } else {
-        result = { x: anchor.x, y: anchor.y, pinnedTo: anchorId }
+        result = { x: anchor.x, y: anchor.y, pinnedTo: anchorId as string }
       }
     } else {
       result = { x: p.x, y: p.y }
@@ -212,7 +224,7 @@ export function resolvePlacement(
     return anchor ? { x: anchor.x, y: anchor.y, pinnedTo: placement.on } : undefined
   }
   if (isAround(placement)) {
-    const anchor = positions.get(placement.around)
+    const anchor = placement.around === undefined ? { x: 0, y: 0 } : positions.get(placement.around)
     if (!anchor) return undefined
     const rad = (placement.angle * Math.PI) / 180
     return {

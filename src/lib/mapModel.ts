@@ -12,6 +12,8 @@ export interface BodyModel {
   body: CelestialBody
   x: number
   y: number
+  /** Current size in map units (default size or an override from history). */
+  size: number
   status?: string
   /** Changed by an event on the selected date. */
   changed: boolean
@@ -22,6 +24,7 @@ export interface GhostModel {
   body: CelestialBody
   x: number
   y: number
+  size: number
 }
 
 export interface OrbitModel {
@@ -83,7 +86,8 @@ export function buildMapModel(args: {
     slots.set(anchor, n + 1)
     return n
   }
-  const radiusOf = (id: string | undefined) => (id ? (bodyOf(id)?.map.size ?? 0) / 2 : 0)
+  const radiusOf = (id: string | undefined) =>
+    id ? (state.items.get(id)?.size ?? bodyOf(id)?.map.size ?? 0) / 2 : 0
 
   // Event markers first, so they take the first slot around their object.
   for (const event of dateEvents) {
@@ -118,6 +122,7 @@ export function buildMapModel(args: {
         body,
         x: pos.x,
         y: pos.y,
+        size: item.size ?? body.map.size,
         status: item.status,
         changed: changedIds.has(item.id),
       })
@@ -152,9 +157,13 @@ export function buildMapModel(args: {
       if (state.items.has(id)) continue
       const body = bodyOf(id)
       const pos = prevPositions.get(id)
-      if (body && pos) ghosts.push({ id, body, x: pos.x, y: pos.y })
+      const size = previous.items.get(id)?.size ?? body?.map.size ?? 0
+      if (body && pos) ghosts.push({ id, body, x: pos.x, y: pos.y, size })
     }
   }
+
+  // Lower layers first; the sort is stable, so appearance order is kept within a layer.
+  bodies.sort((a, b) => (a.body.map.layer ?? 0) - (b.body.map.layer ?? 0))
 
   return { bodies, ghosts, orbits, markers, warnings }
 }

@@ -1,112 +1,401 @@
 [
   {
-    "id": "sample-evt-001",
-    "title": "Earliest record: the Hex Mirror before the Shatter (sample)",
-    "date": { "year": 0, "month": 1, "day": 1 },
-    "summary": "Sample event. Shows the original Hex Mirror object at the start of recorded history.",
+    "id": "evt-hex-mirror-wanders",
+    "title": "The Hex Mirror wanders through space",
+    "date": {
+      "year": 0,
+      "month": 1,
+      "day": 1
+    },
+    "summary": "The Hex Mirror, a giant flask-like object filled with a prismatic substance, wanders through space.",
+    "at": {
+      "on": "hex-mirror"
+    },
+    "related": [
+      "hex-mirror"
+    ]
+  },
+  {
+    "id": "evt-bem-approaches",
+    "title": "Black Eye Matter approaches the Hex Mirror",
+    "date": {
+      "year": 0,
+      "month": 2,
+      "day": 4
+    },
+    "summary": "Black Eye Matter approaches the Hex Mirror.",
+    "at": {
+      "on": "black-eye-matter"
+    },
+    "changes": [
+      {
+        "op": "move",
+        "target": "hex-mirror",
+        "at": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "op": "appear",
+        "target": "black-eye-matter",
+        "at": {
+          "x": 560,
+          "y": -380
+        }
+      }
+    ],
+    "related": [
+      "black-eye-matter",
+      "hex-mirror"
+    ]
+  },
+  {
+    "id": "evt-collision",
+    "title": "Black Eye Matter collides with the Hex Mirror",
+    "date": {
+      "year": 0,
+      "month": 2,
+      "day": 27
+    },
+    "summary": "Black Eye Matter collides with the Hex Mirror and shatters it. Black Eye Matter is soaked in the substance and becomes disfigured.",
+    "at": {
+      "on": "black-eye-matter"
+    },
+    "changes": [
+      {
+        "op": "disappear",
+        "target": "hex-mirror"
+      },
+      {
+        "op": "move",
+        "target": "black-eye-matter",
+        "at": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "op": "status",
+        "target": "black-eye-matter",
+        "status": "disfigured"
+      },
+      {
+        "op": "appear",
+        "target": "hex-mirror-substance",
+        "at": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "related": [
+      "hex-mirror",
+      "black-eye-matter",
+      "hex-mirror-substance"
+    ]
+  },
+  {
+    "id": "evt-bem-freezes",
+    "title": "Black Eye Matter freezes solid",
+    "date": {
+      "year": 0,
+      "month": 3,
+      "day": 5
+    },
+    "summary": "After being heavily disfigured, Black Eye Matter freezes solid. The remaining substance spreads wide.",
+    "at": {
+      "on": "black-eye-matter"
+    },
+    "changes": [
+      {
+        "op": "status",
+        "target": "black-eye-matter",
+        "status": "frozen"
+      },
+      {
+        "op": "resize",
+        "target": "hex-mirror-substance",
+        "size": 1300
+      }
+    ],
+    "related": [
+      "black-eye-matter",
+      "hex-mirror-substance"
+    ]
+  },
+  {
+    "id": "evt-planets-form",
+    "title": "The substance forms a seven-planet system",
+    "date": {
+      "year": 2,
+      "month": 5,
+      "day": 12
+    },
+    "summary": "The substance transforms into an orbital system of seven planets, each with several moon-like satellites.",
     "body": [
-      "This is temporary test content, not official lore.",
-      "The map at this date comes from initial-state.json, because no earlier event has changed it yet."
+      "Magenta, Cyan and Yellow appeared far away from the Black Eye Matter and were not affected by it.",
+      "Red, Blue and Green formed directly under the Black Eye Matter and became infected.",
+      "The White Planet was caught between the clean and the infected areas."
     ],
-    "at": { "on": "hex-mirror" },
-    "related": ["hex-mirror"],
-    "sample": true
+    "at": {
+      "x": 0,
+      "y": -420
+    },
+    "changes": [
+      {
+        "op": "appear",
+        "target": "magenta-planet",
+        "at": {
+          "radius": 600,
+          "angle": 230,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "magenta-planet-moon-1",
+        "at": {
+          "around": "magenta-planet",
+          "radius": 50,
+          "angle": 320,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "magenta-planet-moon-2",
+        "at": {
+          "around": "magenta-planet",
+          "radius": 50,
+          "angle": 140,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "cyan-planet",
+        "at": {
+          "radius": 600,
+          "angle": 270,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "cyan-planet-moon-1",
+        "at": {
+          "around": "cyan-planet",
+          "radius": 50,
+          "angle": 0,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "cyan-planet-moon-2",
+        "at": {
+          "around": "cyan-planet",
+          "radius": 50,
+          "angle": 180,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "yellow-planet",
+        "at": {
+          "radius": 600,
+          "angle": 310,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "yellow-planet-moon-1",
+        "at": {
+          "around": "yellow-planet",
+          "radius": 50,
+          "angle": 40,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "yellow-planet-moon-2",
+        "at": {
+          "around": "yellow-planet",
+          "radius": 50,
+          "angle": 220,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "white-planet",
+        "at": {
+          "radius": 390,
+          "angle": 195,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "white-planet-moon-1",
+        "at": {
+          "around": "white-planet",
+          "radius": 50,
+          "angle": 285,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "white-planet-moon-2",
+        "at": {
+          "around": "white-planet",
+          "radius": 50,
+          "angle": 105,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "red-planet",
+        "at": {
+          "radius": 240,
+          "angle": 25,
+          "path": true
+        },
+        "status": "infected"
+      },
+      {
+        "op": "appear",
+        "target": "red-planet-moon-1",
+        "at": {
+          "around": "red-planet",
+          "radius": 50,
+          "angle": 115,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "red-planet-moon-2",
+        "at": {
+          "around": "red-planet",
+          "radius": 50,
+          "angle": 295,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "blue-planet",
+        "at": {
+          "radius": 200,
+          "angle": 90,
+          "path": true
+        },
+        "status": "infected"
+      },
+      {
+        "op": "appear",
+        "target": "blue-planet-moon-1",
+        "at": {
+          "around": "blue-planet",
+          "radius": 50,
+          "angle": 180,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "blue-planet-moon-2",
+        "at": {
+          "around": "blue-planet",
+          "radius": 50,
+          "angle": 0,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "green-planet",
+        "at": {
+          "radius": 240,
+          "angle": 155,
+          "path": true
+        },
+        "status": "infected"
+      },
+      {
+        "op": "appear",
+        "target": "green-planet-moon-1",
+        "at": {
+          "around": "green-planet",
+          "radius": 50,
+          "angle": 245,
+          "path": true
+        }
+      },
+      {
+        "op": "appear",
+        "target": "green-planet-moon-2",
+        "at": {
+          "around": "green-planet",
+          "radius": 50,
+          "angle": 65,
+          "path": true
+        }
+      }
+    ],
+    "related": [
+      "magenta-planet",
+      "cyan-planet",
+      "yellow-planet",
+      "white-planet",
+      "red-planet",
+      "blue-planet",
+      "green-planet",
+      "hex-mirror-substance",
+      "black-eye-matter"
+    ]
   },
   {
-    "id": "sample-evt-002",
-    "title": "A second event on the same date (sample)",
-    "date": { "year": 0, "month": 1, "day": 1 },
-    "summary": "Sample event. Tests that two events on one date show different information while the map stays the same.",
+    "id": "evt-web-forms",
+    "title": "The remaining substance becomes a web across the galaxy",
+    "date": {
+      "year": 2,
+      "month": 9,
+      "day": 14
+    },
+    "summary": "The remaining Hex Mirror Substance transforms into a web-based body that spreads throughout the galaxy, giving the planets a balanced amount of ultraviolet light and heat.",
     "body": [
-      "Events that share a date share one map state. Only the information panel changes when you switch between them."
+      "The Blue Planet is left in a very inconvenient position: the Black Eye Matter blocks most of its access to the light, and the planet cannot rotate."
     ],
-    "at": { "x": 420, "y": -300 },
-    "sample": true
-  },
-  {
-    "id": "sample-evt-003",
-    "title": "The Shattering (sample placeholder)",
-    "date": { "year": 1, "month": 4, "day": 12 },
-    "summary": "Sample event. The Hex Mirror object leaves the map and fragments appear around its remains.",
-    "body": [
-      "This placeholder tests objects that disappear and new objects that appear. Official details of the collision and shattering have not been added."
-    ],
-    "at": { "on": "hex-mirror-remains" },
+    "at": {
+      "on": "blue-planet"
+    },
     "changes": [
-      { "op": "disappear", "target": "hex-mirror" },
-      { "op": "appear", "target": "hex-mirror-remains", "at": { "x": 0, "y": 0 } },
-      { "op": "appear", "target": "fragment-a", "at": { "around": "hex-mirror-remains", "radius": 240, "angle": 20 } },
-      { "op": "appear", "target": "fragment-b", "at": { "around": "hex-mirror-remains", "radius": 380, "angle": 150 } },
-      { "op": "appear", "target": "fragment-c", "at": { "around": "hex-mirror-remains", "radius": 470, "angle": 265 } }
+      {
+        "op": "disappear",
+        "target": "hex-mirror-substance"
+      },
+      {
+        "op": "appear",
+        "target": "substance-web",
+        "at": {
+          "x": 0,
+          "y": 0
+        }
+      }
     ],
-    "related": ["hex-mirror", "hex-mirror-remains"],
-    "sample": true
-  },
-  {
-    "id": "sample-evt-004",
-    "title": "Sample Planet A forms",
-    "date": { "year": 1, "month": 9, "day": 3 },
-    "summary": "Sample event. A fragment is replaced by a planet with an orbital path.",
-    "at": { "on": "planet-a" },
-    "changes": [
-      { "op": "disappear", "target": "fragment-a" },
-      { "op": "appear", "target": "planet-a", "at": { "around": "hex-mirror-remains", "radius": 260, "angle": 35, "path": true } }
-    ],
-    "related": ["planet-a", "fragment-a"],
-    "sample": true
-  },
-  {
-    "id": "sample-evt-005",
-    "title": "Sample Planet B forms; first settlement recorded",
-    "date": { "year": 3, "month": 2, "day": 20 },
-    "summary": "Sample event. A second planet appears, and a location and a character are introduced on Planet A.",
-    "at": { "on": "planet-b" },
-    "changes": [
-      { "op": "disappear", "target": "fragment-b" },
-      { "op": "appear", "target": "planet-b", "at": { "around": "hex-mirror-remains", "radius": 520, "angle": 200, "path": true } },
-      { "op": "appear", "target": "sample-settlement", "at": { "on": "planet-a" } },
-      { "op": "appear", "target": "sample-character", "at": { "on": "planet-a" } }
-    ],
-    "related": ["planet-b", "sample-settlement", "sample-character"],
-    "sample": true
-  },
-  {
-    "id": "sample-evt-006",
-    "title": "Black Eye Matter enters the record (sample)",
-    "date": { "year": 5, "month": 6, "day": 1 },
-    "summary": "Sample event. Places the Black Eye Matter object on the map. Its position and date are test values only.",
-    "at": { "on": "black-eye-matter" },
-    "changes": [
-      { "op": "appear", "target": "black-eye-matter", "at": { "x": 660, "y": -400 } }
-    ],
-    "related": ["black-eye-matter"],
-    "sample": true
-  },
-  {
-    "id": "sample-evt-007",
-    "title": "Sample Planet B becomes infected",
-    "date": { "year": 5, "month": 11, "day": 14 },
-    "summary": "Sample event. Tests a status change on a planet, a moving fragment and a new log marker.",
-    "at": { "on": "planet-b" },
-    "changes": [
-      { "op": "status", "target": "planet-b", "status": "infected" },
-      { "op": "move", "target": "fragment-c", "at": { "around": "hex-mirror-remains", "radius": 640, "angle": 290 } },
-      { "op": "appear", "target": "sample-log", "at": { "on": "planet-b" } }
-    ],
-    "related": ["planet-b", "sample-log"],
-    "sample": true
-  },
-  {
-    "id": "sample-evt-008",
-    "title": "Sample Planet B recovers",
-    "date": { "year": 6, "month": 3, "day": 9 },
-    "summary": "Sample event. Tests a second status change and a project marker.",
-    "at": { "on": "planet-b" },
-    "changes": [
-      { "op": "status", "target": "planet-b", "status": "recovered" },
-      { "op": "appear", "target": "sample-project", "at": { "on": "planet-b" } }
-    ],
-    "related": ["planet-b", "sample-project"],
-    "sample": true
+    "related": [
+      "substance-web",
+      "hex-mirror-substance",
+      "blue-planet",
+      "black-eye-matter"
+    ]
   }
 ]

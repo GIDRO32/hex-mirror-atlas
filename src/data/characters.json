@@ -1,15 +1,1 @@
-[
-  {
-    "id": "sample-character",
-    "title": "Sample Character",
-    "home": "sample-settlement",
-    "summary": "Sample character profile for testing character markers and links.",
-    "body": [
-      "A character entry can hold a biography, related places and events, and the GEEDRO projects the character appears in.",
-      "This entry is temporary test content."
-    ],
-    "images": [{ "src": "", "alt": "Portrait of the sample character", "caption": "Character portrait (any aspect ratio)" }],
-    "related": ["sample-settlement", "planet-a", "sample-project"],
-    "sample": true
-  }
-]
+[]

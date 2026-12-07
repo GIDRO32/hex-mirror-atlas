@@ -3,70 +3,420 @@
     "id": "hex-mirror",
     "title": "Hex Mirror (Pre-Shatter)",
     "kind": "central-object",
-    "summary": "Placeholder text. The original Hex Mirror object as it existed before its destruction. The official description has not been added yet.",
-    "map": { "image": "", "size": 240 },
-    "related": ["hex-mirror-remains", "sample-evt-003"]
-  },
-  {
-    "id": "hex-mirror-remains",
-    "title": "Hex Mirror Remains (sample)",
-    "kind": "remnant",
-    "summary": "Sample object. Stands in for the remains of the central object after the Shattering.",
-    "map": { "image": "", "size": 120 },
-    "related": ["hex-mirror"],
-    "sample": true
-  },
-  {
-    "id": "fragment-a",
-    "title": "Sample Fragment A",
-    "kind": "fragment",
-    "summary": "Sample object for testing fragments created by the Shattering.",
-    "map": { "image": "", "size": 40 },
-    "sample": true
-  },
-  {
-    "id": "fragment-b",
-    "title": "Sample Fragment B",
-    "kind": "fragment",
-    "summary": "Sample object for testing fragments created by the Shattering.",
-    "map": { "image": "", "size": 34 },
-    "sample": true
-  },
-  {
-    "id": "fragment-c",
-    "title": "Sample Fragment C",
-    "kind": "fragment",
-    "summary": "Sample object for testing a fragment that moves between events.",
-    "map": { "image": "", "size": 30 },
-    "sample": true
-  },
-  {
-    "id": "planet-a",
-    "title": "Sample Planet A",
-    "kind": "planet",
-    "summary": "Sample planet for testing objects that appear on the map and stay there.",
-    "map": { "image": "", "size": 78 },
-    "related": ["sample-settlement", "sample-character"],
-    "sample": true
-  },
-  {
-    "id": "planet-b",
-    "title": "Sample Planet B",
-    "kind": "planet",
-    "summary": "Sample planet for testing status changes (infected, then recovered).",
+    "summary": "A giant flask-like object filled with a prismatic substance, wandering through space.",
     "map": {
       "image": "",
-      "statusImages": { "infected": "", "recovered": "" },
-      "size": 62
+      "size": 240,
+      "tint": "#a8e0ff"
     },
-    "related": ["sample-log", "sample-project"],
-    "sample": true
+    "related": [
+      "hex-mirror-substance",
+      "black-eye-matter",
+      "evt-collision"
+    ]
   },
   {
     "id": "black-eye-matter",
     "title": "Black Eye Matter",
     "kind": "matter",
-    "summary": "Placeholder text. Black Eye Matter plays an important part in the story. The official description has not been added yet.",
-    "map": { "image": "", "size": 110 }
+    "summary": "Collided with the Hex Mirror and shattered it. Soaked in the Hex Mirror's substance, it was heavily disfigured and later froze solid.",
+    "body": [
+      "It blocks most of the light that would reach the Blue Planet."
+    ],
+    "map": {
+      "image": "",
+      "statusImages": {
+        "disfigured": "",
+        "frozen": ""
+      },
+      "size": 110,
+      "tint": "#c79bff"
+    },
+    "related": [
+      "hex-mirror",
+      "hex-mirror-substance",
+      "blue-planet"
+    ]
+  },
+  {
+    "id": "hex-mirror-substance",
+    "title": "Hex Mirror Substance",
+    "kind": "substance",
+    "summary": "The prismatic substance that filled the Hex Mirror. Released when the Hex Mirror shattered, it spread wide, transformed into a seven-planet system, and its remainder became a web-based body.",
+    "map": {
+      "image": "",
+      "size": 300,
+      "tint": "#ffd6f5",
+      "layer": -1
+    },
+    "related": [
+      "hex-mirror",
+      "substance-web"
+    ]
+  },
+  {
+    "id": "substance-web",
+    "title": "Web-Based Body",
+    "kind": "web",
+    "summary": "Formed from the remaining Hex Mirror Substance. It spreads throughout the galaxy and gives the planets a balanced amount of ultraviolet light and heat.",
+    "map": {
+      "image": "",
+      "size": 1500,
+      "tint": "#ffe9a8",
+      "layer": -2
+    },
+    "related": [
+      "hex-mirror-substance",
+      "blue-planet"
+    ]
+  },
+  {
+    "id": "magenta-planet",
+    "title": "Magenta Planet",
+    "kind": "planet",
+    "summary": "Formed far away from the Black Eye Matter and was not affected by it.",
+    "map": {
+      "image": "",
+      "size": 64,
+      "tint": "#ff4fd8"
+    },
+    "related": [
+      "magenta-planet-moon-1",
+      "magenta-planet-moon-2",
+      "evt-planets-form"
+    ]
+  },
+  {
+    "id": "magenta-planet-moon-1",
+    "title": "Magenta Planet — Moon I",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Magenta Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#ff4fd8",
+      "minor": true
+    },
+    "related": [
+      "magenta-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "magenta-planet-moon-2",
+    "title": "Magenta Planet — Moon II",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Magenta Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#ff4fd8",
+      "minor": true
+    },
+    "related": [
+      "magenta-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "cyan-planet",
+    "title": "Cyan Planet",
+    "kind": "planet",
+    "summary": "Formed far away from the Black Eye Matter and was not affected by it.",
+    "map": {
+      "image": "",
+      "size": 64,
+      "tint": "#3fe0ff"
+    },
+    "related": [
+      "cyan-planet-moon-1",
+      "cyan-planet-moon-2",
+      "evt-planets-form"
+    ]
+  },
+  {
+    "id": "cyan-planet-moon-1",
+    "title": "Cyan Planet — Moon I",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Cyan Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#3fe0ff",
+      "minor": true
+    },
+    "related": [
+      "cyan-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "cyan-planet-moon-2",
+    "title": "Cyan Planet — Moon II",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Cyan Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#3fe0ff",
+      "minor": true
+    },
+    "related": [
+      "cyan-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "yellow-planet",
+    "title": "Yellow Planet",
+    "kind": "planet",
+    "summary": "Formed far away from the Black Eye Matter and was not affected by it.",
+    "map": {
+      "image": "",
+      "size": 64,
+      "tint": "#ffe04f"
+    },
+    "related": [
+      "yellow-planet-moon-1",
+      "yellow-planet-moon-2",
+      "evt-planets-form"
+    ]
+  },
+  {
+    "id": "yellow-planet-moon-1",
+    "title": "Yellow Planet — Moon I",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Yellow Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#ffe04f",
+      "minor": true
+    },
+    "related": [
+      "yellow-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "yellow-planet-moon-2",
+    "title": "Yellow Planet — Moon II",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Yellow Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#ffe04f",
+      "minor": true
+    },
+    "related": [
+      "yellow-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "white-planet",
+    "title": "White Planet",
+    "kind": "planet",
+    "summary": "Formed between the clean area and the infected area.",
+    "map": {
+      "image": "",
+      "size": 64,
+      "tint": "#f2f4ff"
+    },
+    "related": [
+      "white-planet-moon-1",
+      "white-planet-moon-2",
+      "evt-planets-form"
+    ]
+  },
+  {
+    "id": "white-planet-moon-1",
+    "title": "White Planet — Moon I",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the White Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#f2f4ff",
+      "minor": true
+    },
+    "related": [
+      "white-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "white-planet-moon-2",
+    "title": "White Planet — Moon II",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the White Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#f2f4ff",
+      "minor": true
+    },
+    "related": [
+      "white-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "red-planet",
+    "title": "Red Planet",
+    "kind": "planet",
+    "summary": "Formed directly under the Black Eye Matter and became infected.",
+    "map": {
+      "image": "",
+      "size": 64,
+      "tint": "#ff4f4f",
+      "statusImages": {
+        "infected": ""
+      }
+    },
+    "related": [
+      "red-planet-moon-1",
+      "red-planet-moon-2",
+      "evt-planets-form"
+    ]
+  },
+  {
+    "id": "red-planet-moon-1",
+    "title": "Red Planet — Moon I",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Red Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#ff4f4f",
+      "minor": true
+    },
+    "related": [
+      "red-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "red-planet-moon-2",
+    "title": "Red Planet — Moon II",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Red Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#ff4f4f",
+      "minor": true
+    },
+    "related": [
+      "red-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "blue-planet",
+    "title": "Blue Planet",
+    "kind": "planet",
+    "summary": "Formed directly under the Black Eye Matter and became infected.",
+    "map": {
+      "image": "",
+      "size": 64,
+      "tint": "#4f7bff",
+      "statusImages": {
+        "infected": ""
+      }
+    },
+    "related": [
+      "blue-planet-moon-1",
+      "blue-planet-moon-2",
+      "evt-planets-form",
+      "black-eye-matter"
+    ],
+    "body": [
+      "The Black Eye Matter blocks most of its access to light, and the planet cannot rotate."
+    ]
+  },
+  {
+    "id": "blue-planet-moon-1",
+    "title": "Blue Planet — Moon I",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Blue Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#4f7bff",
+      "minor": true
+    },
+    "related": [
+      "blue-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "blue-planet-moon-2",
+    "title": "Blue Planet — Moon II",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Blue Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#4f7bff",
+      "minor": true
+    },
+    "related": [
+      "blue-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "green-planet",
+    "title": "Green Planet",
+    "kind": "planet",
+    "summary": "Formed directly under the Black Eye Matter and became infected.",
+    "map": {
+      "image": "",
+      "size": 64,
+      "tint": "#4fe07a",
+      "statusImages": {
+        "infected": ""
+      }
+    },
+    "related": [
+      "green-planet-moon-1",
+      "green-planet-moon-2",
+      "evt-planets-form"
+    ]
+  },
+  {
+    "id": "green-planet-moon-1",
+    "title": "Green Planet — Moon I",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Green Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#4fe07a",
+      "minor": true
+    },
+    "related": [
+      "green-planet"
+    ],
+    "sample": true
+  },
+  {
+    "id": "green-planet-moon-2",
+    "title": "Green Planet — Moon II",
+    "kind": "moon",
+    "summary": "One of the moon-like satellites of the Green Planet. The number of moons per planet is a placeholder until it is confirmed.",
+    "map": {
+      "image": "",
+      "size": 14,
+      "tint": "#4fe07a",
+      "minor": true
+    },
+    "related": [
+      "green-planet"
+    ],
+    "sample": true
   }
 ]

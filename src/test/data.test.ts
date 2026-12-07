@@ -12,17 +12,17 @@ describe('JSON data', () => {
   it('detects duplicate IDs and broken references', () => {
     const broken = {
       ...atlasData,
-      logs: [...atlasData.logs, { id: 'planet-a', title: 'Duplicate', related: ['nope'] }],
+      logs: [...atlasData.logs, { id: 'blue-planet', title: 'Duplicate', related: ['nope'] }],
     }
     const report = validateAtlas(broken)
-    expect(report.errors.some((e) => e.includes('duplicate id "planet-a"'))).toBe(true)
+    expect(report.errors.some((e) => e.includes('duplicate id "blue-planet"'))).toBe(true)
     expect(report.errors.some((e) => e.includes('"nope"'))).toBe(true)
   })
 
   it('registers every entry by ID with its category', () => {
     const registry = buildRegistry(atlasData)
-    expect(registry.get('planet-a')?.category).toBe('location')
-    expect(registry.get('sample-log')?.category).toBe('log')
-    expect(registry.get('sample-evt-001')?.category).toBe('event')
+    expect(registry.get('blue-planet')?.category).toBe('location')
+    expect(registry.get('black-eye-matter')?.collection).toBe('bodies')
+    expect(registry.get('evt-collision')?.category).toBe('event')
   })
 })

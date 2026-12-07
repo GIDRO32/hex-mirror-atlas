@@ -536,3 +536,49 @@
     display: none;
   }
 }
+
+/* ---------- Object options from bodies.json ---------- */
+/* map.tint: colour the empty image slot. */
+.body--tinted .body__slot circle {
+  stroke: var(--tint);
+  fill: color-mix(in srgb, var(--tint) 14%, transparent);
+}
+
+.body--tinted .body__hit:hover .body__slot circle,
+.body--tinted .body__hit:focus-visible .body__slot circle {
+  fill: color-mix(in srgb, var(--tint) 30%, transparent);
+}
+
+.body--tinted .body__slot line {
+  stroke: color-mix(in srgb, var(--tint) 45%, transparent);
+}
+
+/* map.minor: name only on hover, focus or selection. */
+.body--minor .body__label {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.body--minor:hover .body__label,
+.body--minor:focus-within .body__label,
+.body--minor.body--selected .body__label {
+  opacity: 1;
+}
+
+/* map.layer < 0: large background objects. Only their outline is clickable,
+   so they don't block clicks on everything drawn above them. */
+.body--background .body__slot circle {
+  fill: color-mix(in srgb, var(--tint, #6ec8ff) 5%, transparent);
+  pointer-events: visibleStroke;
+  stroke-width: 2px;
+  stroke-opacity: 0.4;
+}
+
+.body--background .body__hit image {
+  pointer-events: none;
+}
+
+.body--background .body__slot line,
+.body--background .body__slot-text {
+  display: none;
+}

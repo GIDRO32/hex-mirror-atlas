@@ -1,10 +1,1 @@
-[
-  {
-    "id": "sample-settlement",
-    "title": "Sample Settlement",
-    "kind": "city",
-    "summary": "Sample location for testing a permanent marker on a planet. Once it appears it stays visible in every later event.",
-    "related": ["planet-a", "sample-character"],
-    "sample": true
-  }
-]
+[]

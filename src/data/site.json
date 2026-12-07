@@ -2,7 +2,7 @@
   "title": "Hex Mirror Atlas",
   "tagline": "Interactive historical atlas of the Hex Mirror Galaxy",
   "logo": "",
-  "sampleData": true,
+  "sampleData": false,
   "showImagePlaceholders": true,
   "playbackIntervalMs": 4000,
   "map": {
@@ -11,7 +11,17 @@
     "ringStep": 200
   },
   "statuses": {
-    "infected": { "label": "Infected", "color": "#ff5a8a" },
-    "recovered": { "label": "Recovered", "color": "#5ee0b0" }
+    "infected": {
+      "label": "Infected",
+      "color": "#ff5a8a"
+    },
+    "disfigured": {
+      "label": "Disfigured",
+      "color": "#c79bff"
+    },
+    "frozen": {
+      "label": "Frozen",
+      "color": "#9fe3ff"
+    }
   }
 }

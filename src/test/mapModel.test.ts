@@ -23,30 +23,56 @@ function modelAt(eventId: string) {
   })
 }
 
-describe('map model', () => {
-  it('shows the pre-Shatter object first, then its remains and a ghost of the removed object', () => {
-    expect(modelAt('sample-evt-001').bodies.map((b) => b.id)).toEqual(['hex-mirror'])
-    const shatter = modelAt('sample-evt-003')
-    expect(shatter.bodies.map((b) => b.id)).toContain('hex-mirror-remains')
-    expect(shatter.bodies.map((b) => b.id)).not.toContain('hex-mirror')
-    expect(shatter.ghosts.map((g) => g.id)).toEqual(['hex-mirror'])
-    expect(shatter.bodies.find((b) => b.id === 'fragment-a')?.changed).toBe(true)
+describe('map model (lore events)', () => {
+  const ids = (eventId: string) => modelAt(eventId).bodies.map((b) => b.id)
+
+  it('shows the Hex Mirror alone at the start, then Black Eye Matter approaching', () => {
+    expect(ids('evt-hex-mirror-wanders')).toEqual(['hex-mirror'])
+    expect(ids('evt-bem-approaches')).toEqual(['hex-mirror', 'black-eye-matter'])
   })
 
-  it('shows event markers for every event on the selected date', () => {
-    const first = modelAt('sample-evt-002')
-    const events = first.markers.filter((m) => m.isEvent)
-    expect(events.map((m) => m.entryId)).toEqual(['sample-evt-001', 'sample-evt-002'])
-    expect(events.find((m) => m.isSelectedEvent)?.entryId).toBe('sample-evt-002')
+  it('collision: removes the Hex Mirror, releases the substance and disfigures Black Eye Matter', () => {
+    const m = modelAt('evt-collision')
+    expect(m.bodies.map((b) => b.id)).not.toContain('hex-mirror')
+    expect(m.ghosts.map((g) => g.id)).toEqual(['hex-mirror'])
+    expect(m.bodies.find((b) => b.id === 'black-eye-matter')?.status).toBe('disfigured')
+    // The substance is a background layer, drawn first.
+    expect(m.bodies[0].id).toBe('hex-mirror-substance')
   })
 
-  it('keeps permanent locations once they exist and gives pinned markers separate slots', () => {
-    const later = modelAt('sample-evt-008')
-    const settlement = later.markers.find((m) => m.entryId === 'sample-settlement')!
-    expect(settlement.pinnedTo).toBe('planet-a')
-    const onB = later.markers.filter((m) => m.pinnedTo === 'planet-b').map((m) => m.slot)
-    expect(new Set(onB).size).toBe(onB.length)
-    expect(later.bodies.find((b) => b.id === 'planet-b')?.status).toBe('recovered')
+  it('Black Eye Matter freezes and the substance spreads wide', () => {
+    const before = modelAt('evt-collision').bodies.find((b) => b.id === 'hex-mirror-substance')!
+    const after = modelAt('evt-bem-freezes').bodies.find((b) => b.id === 'hex-mirror-substance')!
+    expect(after.size).toBeGreaterThan(before.size)
+    expect(modelAt('evt-bem-freezes').bodies.find((b) => b.id === 'black-eye-matter')?.status).toBe('frozen')
+  })
+
+  it('forms seven planets: three infected, four not, each with moons', () => {
+    const m = modelAt('evt-planets-form')
+    const planets = m.bodies.filter((b) => b.body.kind === 'planet')
+    expect(planets).toHaveLength(7)
+    expect(planets.filter((p) => p.status === 'infected').map((p) => p.id).sort()).toEqual([
+      'blue-planet',
+      'green-planet',
+      'red-planet',
+    ])
+    for (const p of planets) {
+      expect(m.bodies.filter((b) => b.body.kind === 'moon' && b.id.startsWith(p.id)).length).toBeGreaterThan(1)
+    }
+    expect(m.orbits.length).toBeGreaterThanOrEqual(7)
+  })
+
+  it('replaces the remaining substance with the web, keeping the planets', () => {
+    const m = modelAt('evt-web-forms')
+    expect(m.bodies.map((b) => b.id)).toContain('substance-web')
+    expect(m.bodies.map((b) => b.id)).not.toContain('hex-mirror-substance')
+    expect(m.bodies.filter((b) => b.body.kind === 'planet')).toHaveLength(7)
+    expect(m.markers.find((mk) => mk.isSelectedEvent)?.pinnedTo).toBe('blue-planet')
+  })
+
+  it('restores the earlier map when going back in time', () => {
+    modelAt('evt-web-forms')
+    expect(ids('evt-hex-mirror-wanders')).toEqual(['hex-mirror'])
   })
 
   it('spaces pinned markers at least ~24px apart on screen', () => {

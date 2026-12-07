@@ -106,18 +106,21 @@ export type Placement =
   /** Absolute map coordinates. (0, 0) is the centre of the map. */
   | { x: number; y: number }
   /**
-   * Relative to another map object. `angle` is in degrees, 0 = east,
-   * 90 = south (screen coordinates). `path` draws the orbital path.
+   * On a circle around another map object, or around the map centre when
+   * `around` is left out. `angle` is in degrees, 0 = east, 90 = south
+   * (screen coordinates). `path` draws the orbital path.
    */
-  | { around: string; radius: number; angle: number; path?: boolean }
+  | { around?: string; radius: number; angle: number; path?: boolean }
   /** Pinned to another map object (used for markers). */
   | { on: string }
 
 /** One change to the map, recorded on a historical event. */
 export type MapChange =
-  | { op: 'appear'; target: string; at: Placement; status?: string }
+  /** `size` (map units) overrides the object's default `map.size`. */
+  | { op: 'appear'; target: string; at: Placement; status?: string; size?: number }
   | { op: 'disappear'; target: string }
   | { op: 'move'; target: string; at: Placement }
+  | { op: 'resize'; target: string; size: number }
   | { op: 'status'; target: string; status: string | null }
 
 export interface HistoricalEvent extends EntryBase {
@@ -136,6 +139,15 @@ export interface MapArt {
   statusImages?: Record<string, string>
   /** Size in map units. The image is fitted inside a size × size box. */
   size: number
+  /** Colour of the empty image slot, so objects can be told apart before art exists. */
+  tint?: string
+  /**
+   * Drawing order. Negative layers are drawn underneath orbits and other
+   * objects (e.g. clouds or webs spanning the galaxy). Default 0.
+   */
+  layer?: number
+  /** Small object (e.g. a moon): its name only shows on hover or selection. */
+  minor?: boolean
 }
 
 /** Planets, the Hex Mirror object, fragments, Black Eye Matter, … */

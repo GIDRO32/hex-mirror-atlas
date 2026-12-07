@@ -5,9 +5,9 @@ Pick a historical event and the 2D galaxy map shows how the galaxy looked at tha
 moment. Each marker opens more information.
 
 > **Status: first prototype** (plan §12, "First Development Goal").
-> All content in `src/data/` is **temporary sample data** for testing and is not
-> official lore. Real names used so far (Hex Mirror, Black Eye Matter) only have
-> placeholder descriptions.
+> `src/data/` holds the first six official events: the Hex Mirror through the forming of the web.
+> Their **map positions are placeholders**, as are the **calendar rules** and the **number of moons**
+> (two per planet for now; these moons are marked *Sample*).
 
 ## Running it
 
@@ -31,7 +31,7 @@ npm run build      # static site in dist/ (works from any sub-path)
 | Historical states | The map is rebuilt from the initial state plus every change up to the selected date |
 | Markers | Event, location, character, log and project markers; overlapping markers open a chooser |
 | Information panel | Title, date, category, text, images, map changes, history, related entries, links |
-| URLs | Shareable: `#/map?event=sample-evt-003&entry=planet-a` |
+| URLs | Shareable: `#/map?event=evt-collision&entry=black-eye-matter` |
 | Keyboard | ← / → previous or next event, Home / End first or latest event, Esc closes |
 
 Database, Projects and About are placeholder pages for later phases.
@@ -68,8 +68,12 @@ On phones the panel becomes a bottom sheet with the image on top.
 and other celestial objects are images too (`bodies.json` → `map.image`). `map.size` is a
 square box in map units; the image is fitted inside it, so a wide or tall object keeps its shape
 and its labels and rings follow the real outline. An object can have a different image per
-status (`map.statusImages`, e.g. infected / recovered). If an object has no `images` of its own,
+status (`map.statusImages`, e.g. Black Eye Matter when disfigured or frozen). If an object has no `images` of its own,
 its map artwork is also shown as the main image in its information panel.
+
+Other `map` options: `tint` colours the empty slot (the planets use their own colours),
+`minor: true` shows the name only on hover (used for moons), and a negative `layer` draws large objects
+such as the substance cloud and the web underneath everything else. Only their outline is clickable.
 
 **Trying an image without editing JSON.** Every empty slot has a **Try an image…** button.
 It shows a local file in that slot (and on the map, for an object's artwork). Nothing is uploaded or saved,
@@ -101,26 +105,29 @@ Every entry has an `id` that is **unique across all files**. Entries link to eac
 
 ```json
 {
-  "id": "sample-evt-005",
-  "title": "Sample Planet B forms",
-  "date": { "year": 3, "month": 2, "day": 20 },
+  "id": "evt-example",
+  "title": "Example event",
+  "date": { "year": 2, "month": 5, "day": 12 },
   "summary": "Short description.",
-  "at": { "on": "planet-b" },
+  "at": { "on": "blue-planet" },
   "changes": [
-    { "op": "appear", "target": "planet-b", "at": { "around": "hex-mirror-remains", "radius": 520, "angle": 200, "path": true } },
-    { "op": "disappear", "target": "fragment-b" },
-    { "op": "move", "target": "fragment-c", "at": { "x": 300, "y": -120 } },
-    { "op": "status", "target": "planet-a", "status": "infected" }
+    { "op": "appear", "target": "blue-planet", "at": { "radius": 200, "angle": 90, "path": true }, "status": "infected" },
+    { "op": "appear", "target": "blue-planet-moon-1", "at": { "around": "blue-planet", "radius": 50, "angle": 0, "path": true } },
+    { "op": "disappear", "target": "hex-mirror" },
+    { "op": "move", "target": "black-eye-matter", "at": { "x": 0, "y": 0 } },
+    { "op": "resize", "target": "hex-mirror-substance", "size": 1300 },
+    { "op": "status", "target": "black-eye-matter", "status": "frozen" }
   ]
 }
 ```
 
 - `at` on the event is where its own marker appears while its date is selected.
 - **Placements:** `{ "x", "y" }` are absolute map coordinates, with (0, 0) at the centre and y increasing downward.
-  `{ "around", "radius", "angle", "path" }` positions relative to another object; the angle is in
-  degrees, 0 = east, 90 = south, and `"path": true` draws the orbit. `{ "on": "id" }` pins a marker to an object.
-- **Change types:** `appear`, `disappear`, `move`, `status` (use `"status": null` to clear).
-  Statuses need a style in `site.json` → `statuses`.
+  `{ "around", "radius", "angle", "path" }` places it on a circle around another object, or around the map
+  centre if `around` is left out. The angle is in degrees (0 = east, 90 = south), and `"path": true` draws the orbit.
+  `{ "on": "id" }` pins a marker to an object.
+- **Change types:** `appear` (optionally with `size`), `disappear`, `move`, `resize`, `status`
+  (use `"status": null` to clear). Statuses need a style in `site.json` → `statuses`.
 - The map depends only on the **date**: all changes up to and including that date are applied.
   Events that share a date share one map state; switching between them only changes the information shown.
 - Things stay on the map until an event removes them, so permanent locations stay visible.
@@ -159,5 +166,7 @@ without touching the lore files.
 ## Open questions
 
 - Calendar rules: how many months there are, the days in each, month names, and any era or negative-year convention.
-- Real events, dates and map positions to replace the sample data.
+- Map positions and relative distances for each object.
+- How many moons each planet has, and their names.
+- An official name for the web-based body.
 - Where the official GEEDRO project links should point.

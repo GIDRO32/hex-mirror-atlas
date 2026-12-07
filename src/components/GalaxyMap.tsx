@@ -1,7 +1,7 @@
 import { select } from 'd3-selection'
 import 'd3-transition'
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom'
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { CATEGORY_LABELS } from '../lib/entries'
 import { mapArtSlot, usePreviewSrc } from '../lib/imagePreview'
 import { assetUrl, fitInBox, useImageMeta } from '../lib/images'
@@ -112,6 +112,8 @@ export function GalaxyMap({ model, site, dateLabel, changeCount, activeEntryId, 
   }, [chooser])
 
   const bodyCount = model.bodies.length
+  const background = model.bodies.filter((b) => (b.body.map.layer ?? 0) < 0)
+  const foreground = model.bodies.filter((b) => (b.body.map.layer ?? 0) >= 0)
   const legend = useMemo(() => Object.entries(CATEGORY_LABELS) as [Category, string][], [])
 
   return (
@@ -133,6 +135,11 @@ export function GalaxyMap({ model, site, dateLabel, changeCount, activeEntryId, 
       >
         <g transform={t.toString()}>
           <MapGrid site={site} k={k} />
+          <g className="map__bodies map__bodies--background">
+            {background.map((b) => (
+              <MapBody key={b.id} m={b} k={k} site={site} selected={activeEntryId === b.id} onSelect={onSelect} />
+            ))}
+          </g>
           <g className="map__orbits">
             {model.orbits.map((o) => (
               <circle
@@ -151,7 +158,7 @@ export function GalaxyMap({ model, site, dateLabel, changeCount, activeEntryId, 
             ))}
           </g>
           <g className="map__bodies">
-            {model.bodies.map((b) => (
+            {foreground.map((b) => (
               <MapBody
                 key={b.id}
                 m={b}
@@ -333,15 +340,16 @@ function MapBody({
   const src = usePreviewSrc(mapArtSlot(m.id), statusSrc || art.image)
   const meta = useImageMeta(src)
   const loaded = meta.status === 'loaded'
-  const { width, height } = loaded ? fitInBox(meta.ratio, art.size) : { width: art.size, height: art.size }
+  const size = m.size
+  const { width, height } = loaded ? fitInBox(meta.ratio, size) : { width: size, height: size }
   const radius = Math.max(width, height) / 2
   const status = m.status ? site.statuses[m.status] : undefined
   const screenR = radius * k
 
   return (
     <g
-      className={`body body--${m.body.kind}${m.changed ? ' body--changed' : ''}${selected ? ' body--selected' : ''}`}
-      style={{ transform: `translate(${m.x}px, ${m.y}px)` }}
+      className={`body body--${m.body.kind}${m.changed ? ' body--changed' : ''}${selected ? ' body--selected' : ''}${art.minor ? ' body--minor' : ''}${art.tint ? ' body--tinted' : ''}${(art.layer ?? 0) < 0 ? ' body--background' : ''}`}
+      style={{ transform: `translate(${m.x}px, ${m.y}px)`, ['--tint' as string]: art.tint } as CSSProperties}
     >
       <g className="body__enter">
         <g
@@ -363,9 +371,9 @@ function MapBody({
             />
           ) : (
             <g className="body__slot">
-              <circle r={art.size / 2} strokeDasharray={`${4 / k} ${4 / k}`} />
-              <line x1={-art.size * 0.18} x2={art.size * 0.18} />
-              <line y1={-art.size * 0.18} y2={art.size * 0.18} />
+              <circle r={size / 2} strokeDasharray={`${4 / k} ${4 / k}`} />
+              <line x1={-size * 0.18} x2={size * 0.18} />
+              <line y1={-size * 0.18} y2={size * 0.18} />
               {screenR > 48 && (
                 <g transform={`scale(${1 / k})`}>
                   <text className="body__slot-text" y={screenR * 0.62}>
@@ -414,7 +422,7 @@ function Brackets({ half }: { half: number }) {
 }
 
 function Ghost({ g, k, onSelect }: { g: GhostModel; k: number; onSelect: (id: string) => void }) {
-  const r = g.body.map.size / 2
+  const r = g.size / 2
   return (
     <g
       className="ghost"

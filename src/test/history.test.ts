@@ -102,6 +102,32 @@ describe('reconstructState', () => {
   })
 })
 
+describe('size changes and centre orbits', () => {
+  const evts: HistoricalEvent[] = [
+    {
+      id: 'a',
+      title: 'Cloud appears',
+      date: { year: 0, month: 1, day: 1 },
+      changes: [
+        { op: 'appear', target: 'cloud', at: { x: 0, y: 0 }, size: 100 },
+        { op: 'appear', target: 'moon', at: { radius: 50, angle: 90, path: true } },
+      ],
+    },
+    { id: 'b', title: 'Cloud spreads', date: { year: 0, month: 2, day: 1 }, changes: [{ op: 'resize', target: 'cloud', size: 900 }] },
+  ]
+  it('applies size overrides and restores them when going back', () => {
+    expect(reconstructState({ items: [] }, evts, { year: 0, month: 1, day: 1 }).items.get('cloud')?.size).toBe(100)
+    expect(reconstructState({ items: [] }, evts, { year: 0, month: 2, day: 1 }).items.get('cloud')?.size).toBe(900)
+  })
+  it('orbits the map centre when "around" is left out', () => {
+    const state = reconstructState({ items: [] }, evts, { year: 0, month: 1, day: 1 })
+    const { positions, warnings } = resolvePositions(state)
+    expect(warnings).toEqual([])
+    expect(positions.get('moon')!.y).toBeCloseTo(50)
+    expect(positions.get('moon')!.orbit).toEqual({ cx: 0, cy: 0, r: 50 })
+  })
+})
+
 describe('positions', () => {
   it('resolves absolute, orbital and pinned placements', () => {
     const state = reconstructState(initial, events, { year: 1, month: 6, day: 1 })
