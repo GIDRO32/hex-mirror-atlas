@@ -1,0 +1,36 @@
+.app {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.app > .hdr {
+  grid-row: 1;
+}
+
+.data-errors {
+  grid-row: 2;
+  padding: 8px 18px;
+  border-bottom: 1px solid rgba(255, 90, 138, 0.5);
+  background: rgba(80, 10, 30, 0.9);
+  font-size: 13px;
+}
+
+.data-errors ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.app__stage,
+.app > .page {
+  position: relative;
+  grid-row: 3;
+  min-height: 0;
+}
+
+.app > .tl {
+  grid-row: 4;
+}

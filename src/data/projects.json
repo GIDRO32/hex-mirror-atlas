@@ -1,0 +1,12 @@
+[
+  {
+    "id": "sample-project",
+    "title": "Sample GEEDRO Project",
+    "projectType": "game",
+    "summary": "Sample project entry. Real entries will link to GEEDRO's games, videos, music, artwork and other releases.",
+    "url": "",
+    "images": [{ "src": "", "alt": "Promotional image for the sample project", "caption": "Promotional image (any aspect ratio)" }],
+    "related": ["planet-b", "sample-character"],
+    "sample": true
+  }
+]

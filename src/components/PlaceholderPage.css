@@ -1,0 +1,39 @@
+.page {
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(40, 70, 140, 0.18), transparent 60%),
+    var(--bg);
+}
+
+.page__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.page h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.page p {
+  color: var(--text-dim);
+}
+
+.page__phase {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--highlight);
+}
+
+.page__back {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 14px;
+}

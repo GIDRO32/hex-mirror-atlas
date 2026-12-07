@@ -1,0 +1,143 @@
+.hdr {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  height: var(--header-h);
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(10, 15, 29, 0.98), rgba(6, 9, 18, 0.98));
+}
+
+.hdr__brand {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.hdr__logo {
+  display: block;
+  height: 32px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+.hdr__mark {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.hdr__title {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hdr__title b {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hdr__nav {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.hdr__nav a {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  color: var(--text-dim);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hdr__nav a:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.hdr__nav a[aria-current='page'] {
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.hdr__right {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.hdr__date {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  padding: 3px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.hdr__cell {
+  display: grid;
+  justify-items: center;
+}
+
+.hdr__cell-label {
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.hdr__cell-value {
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--accent-strong);
+}
+
+.hdr__sep {
+  padding-bottom: 1px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 760px) {
+  .hdr {
+    flex-wrap: wrap;
+    gap: 0 12px;
+    height: auto;
+    padding: 8px 10px 0;
+  }
+  .hdr__title {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+  }
+  .hdr__right .badge {
+    display: none;
+  }
+  .hdr__nav {
+    order: 3;
+    width: 100%;
+    padding: 4px 0 2px;
+  }
+  .hdr__nav a {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .hdr__cell-value {
+    font-size: 13px;
+  }
+}

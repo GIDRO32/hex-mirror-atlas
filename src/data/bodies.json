@@ -1,0 +1,72 @@
+[
+  {
+    "id": "hex-mirror",
+    "title": "Hex Mirror (Pre-Shatter)",
+    "kind": "central-object",
+    "summary": "Placeholder text. The original Hex Mirror object as it existed before its destruction. The official description has not been added yet.",
+    "map": { "image": "", "size": 240 },
+    "related": ["hex-mirror-remains", "sample-evt-003"]
+  },
+  {
+    "id": "hex-mirror-remains",
+    "title": "Hex Mirror Remains (sample)",
+    "kind": "remnant",
+    "summary": "Sample object. Stands in for the remains of the central object after the Shattering.",
+    "map": { "image": "", "size": 120 },
+    "related": ["hex-mirror"],
+    "sample": true
+  },
+  {
+    "id": "fragment-a",
+    "title": "Sample Fragment A",
+    "kind": "fragment",
+    "summary": "Sample object for testing fragments created by the Shattering.",
+    "map": { "image": "", "size": 40 },
+    "sample": true
+  },
+  {
+    "id": "fragment-b",
+    "title": "Sample Fragment B",
+    "kind": "fragment",
+    "summary": "Sample object for testing fragments created by the Shattering.",
+    "map": { "image": "", "size": 34 },
+    "sample": true
+  },
+  {
+    "id": "fragment-c",
+    "title": "Sample Fragment C",
+    "kind": "fragment",
+    "summary": "Sample object for testing a fragment that moves between events.",
+    "map": { "image": "", "size": 30 },
+    "sample": true
+  },
+  {
+    "id": "planet-a",
+    "title": "Sample Planet A",
+    "kind": "planet",
+    "summary": "Sample planet for testing objects that appear on the map and stay there.",
+    "map": { "image": "", "size": 78 },
+    "related": ["sample-settlement", "sample-character"],
+    "sample": true
+  },
+  {
+    "id": "planet-b",
+    "title": "Sample Planet B",
+    "kind": "planet",
+    "summary": "Sample planet for testing status changes (infected, then recovered).",
+    "map": {
+      "image": "",
+      "statusImages": { "infected": "", "recovered": "" },
+      "size": 62
+    },
+    "related": ["sample-log", "sample-project"],
+    "sample": true
+  },
+  {
+    "id": "black-eye-matter",
+    "title": "Black Eye Matter",
+    "kind": "matter",
+    "summary": "Placeholder text. Black Eye Matter plays an important part in the story. The official description has not been added yet.",
+    "map": { "image": "", "size": 110 }
+  }
+]
