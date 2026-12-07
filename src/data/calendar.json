@@ -1,0 +1,10 @@
+{
+  "placeholder": true,
+  "note": "PLACEHOLDER RULES. The number of months and the days in each month are not decided yet. Replace the months list below once the calendar rules are final.",
+  "labels": { "year": "Year", "month": "Month", "day": "Day" },
+  "months": [
+    { "days": 30 }, { "days": 30 }, { "days": 30 }, { "days": 30 },
+    { "days": 30 }, { "days": 30 }, { "days": 30 }, { "days": 30 },
+    { "days": 30 }, { "days": 30 }, { "days": 30 }, { "days": 30 }
+  ]
+}

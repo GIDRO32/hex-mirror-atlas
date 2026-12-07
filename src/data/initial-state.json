@@ -1,0 +1,6 @@
+{
+  "note": "What is on the map before the first recorded event. Every event's changes are replayed on top of this.",
+  "items": [
+    { "target": "hex-mirror", "at": { "x": 0, "y": 0 } }
+  ]
+}

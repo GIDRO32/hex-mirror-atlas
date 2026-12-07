@@ -1,0 +1,16 @@
+[
+  {
+    "id": "sample-log",
+    "title": "Sample Research Log 001",
+    "documentType": "research-log",
+    "author": "Unknown (sample)",
+    "recordDate": { "year": 5, "month": 11, "day": 14 },
+    "summary": "Sample document for testing the archive record style.",
+    "body": [
+      "This is a sample log entry. Logs and documents are shown in an archive record style.",
+      "Replace this text with real research records, reports or personal notes."
+    ],
+    "related": ["planet-b", "sample-evt-007"],
+    "sample": true
+  }
+]
