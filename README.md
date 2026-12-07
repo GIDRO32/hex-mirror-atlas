@@ -11,6 +11,9 @@ moment. Each marker opens more information.
 
 ## Running it
 
+Requires **Node.js 22.12 or newer** (`node --version`). With an older Node, npm fails or the build
+cannot find its native bundler binding.
+
 ```bash
 npm install
 npm run dev        # local site at http://localhost:5173
